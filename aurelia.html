@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Skin Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#f4efe8;--mut:rgba(244,239,232,.68);--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.08);--acc:#e0485a;--paper:#f3efe9;--dark:#14100d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:var(--ink);font:16px/1.55 Manrope,Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(16px,3vw,40px);transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(20,16,13,.72);backdrop-filter:blur(14px)}
+header nav{display:flex;gap:26px;font-size:15px}
+header nav a{text-decoration:none;opacity:.9}
+.logo{text-align:center;text-decoration:none;line-height:1}
+.logo small{display:block;font:600 10px/1 Manrope,Inter,sans-serif;letter-spacing:.5em;color:#d9b77a;margin-bottom:5px}
+.logo b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:#e8cf9c}
+.right{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:600;border:0}
+.red{background:var(--acc);color:#fff;box-shadow:0 0 28px rgba(224,72,90,.45)}
+.ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+@media(max-width:820px){header{grid-template-columns:auto 1fr}header nav{display:none}.logo{text-align:left}.right .ghost{display:none}}
+</style>
+<header id="top">
+  <nav><a href="#treatments">Treatments</a><a href="#visit">Your visit</a><a href="#book">Contact</a></nav>
+  <a class="logo" href="#"><small>SKIN STUDIO</small><b>AURELIA</b></a>
+  <div class="right"><a class="pill ghost" href="#book">(480) 555-0142</a><a class="pill red" href="#book">Book a visit</a></div>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;transition:opacity 1s ease;opacity:0}
+.bg.on{opacity:1}
+.bg i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:twinkle 6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.mist{position:absolute;inset:auto -10% -10% -10%;height:45%;background:radial-gradient(60% 60% at 30% 70%,rgba(255,255,255,.12),transparent 70%),radial-gradient(50% 60% at 80% 80%,rgba(255,255,255,.08),transparent 70%);filter:blur(20px);animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(6%)}}
+.stage{position:absolute;inset:0;z-index:2}
+.f{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%) translate3d(var(--px,0px),var(--py,0px),0) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;will-change:transform}
+.f img,.f span{display:block;width:100%;animation:drift var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes drift{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
+.f.hide{opacity:0;transform:translate(-50%,-50%) translate3d(calc(var(--ox) * 1px),calc(var(--oy) * 1px),0) rotate(calc(var(--r) + 40deg)) scale(.6)}
+.prod{z-index:3;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.prod img{animation-duration:8s}
+.drop{aspect-ratio:1/1.15;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 6%,transparent 14%),radial-gradient(circle at 60% 70%,var(--c1),var(--c2) 70%);box-shadow:inset -6px -10px 18px rgba(0,0,0,.25),inset 4px 6px 12px rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.35);opacity:.92}
+.copy{position:absolute;z-index:4;left:clamp(16px,4vw,56px);top:50%;transform:translateY(-38%);max-width:min(460px,86vw)}
+.eyebrow{font-size:14px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.copy h1{font:600 clamp(44px,6.4vw,92px)/.98 Manrope,Inter,sans-serif;letter-spacing:-.035em;margin:14px 0 22px}
+.copy h1,.copy .eyebrow,.copy .row{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.swap .copy h1,.swap .copy .eyebrow,.swap .copy .row{opacity:0;transform:translateY(18px)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--paper);color:#1a1410;border-radius:999px;padding:10px 10px 10px 24px;font-weight:600;text-decoration:none}
+.cta i{width:40px;height:40px;border-radius:50%;background:#14100d;color:#fff;display:grid;place-items:center;font-style:normal}
+.trust{font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.trust b{color:var(--ink)}
+.rail{position:absolute;z-index:4;right:clamp(12px,3vw,40px);top:50%;transform:translateY(-45%);display:flex;flex-direction:column;gap:10px;width:min(290px,30vw)}
+.card{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(14px);text-align:left;transition:background .3s,transform .3s}
+.card:hover{transform:translateX(-4px)}
+.card.on{background:rgba(255,255,255,.2)}
+.card .th{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;flex:none;overflow:hidden}
+.card .th img{height:44px}
+.card b{display:block;font-weight:600;font-size:15px}
+.card small{color:var(--mut)}
+.bar{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px}
+.bar span{width:40px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar span i{display:block;height:100%;width:0;background:#fff}
+.bar span.on i{animation:fill var(--t,7s) linear forwards}
+@keyframes fill{to{width:100%}}
+@media(max-width:820px){.f.l{display:none}.trust{display:block}.rail{top:auto;bottom:56px;transform:none;left:16px;right:16px;width:auto;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:none;scroll-snap-align:start;padding-right:18px}.copy{top:96px;transform:none}.copy h1{font-size:44px}.f.prod{--x:62%!important;--y:60%!important}}
+</style>
+<section class="hero" id="hero" aria-label="Signature treatments">
+  <div id="bgs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="copy">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="title"></h1>
+    <div class="row"><span class="tag" id="dur"></span><a class="cta" href="#book" id="price"></a></div>
+    <div class="trust"><b>Licensed estheticians</b> · free skin consultation on your first visit</div>
+  </div>
+  <div class="rail" id="rail" role="tablist"></div>
+  <div class="bar" id="bar"></div>
+</section>
+
+<style>
+.paper{background:var(--paper);color:#1a1410;border-radius:36px 36px 0 0;margin-top:-36px;position:relative;z-index:5}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(16px,4vw,40px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.head h2{font:600 clamp(48px,7vw,96px)/.95 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:0}
+.dark{background:#1a1410;color:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 30px;align-items:center}
+.filters span{font-size:12px;letter-spacing:.14em;color:#7a6e64;margin-right:4px}
+.chip{border:1px solid #d8cfc4;background:transparent;border-radius:999px;padding:11px 22px;color:#1a1410}
+.chip.on{background:#1a1410;color:#fff;border-color:#1a1410}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.item{border-radius:26px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s}
+.item:hover{transform:translateY(-6px)}
+.item .ph{aspect-ratio:1/.9;display:grid;place-items:center;position:relative;overflow:hidden}
+.item .ph img{width:auto;height:auto;max-height:210px;max-width:62%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));transition:transform .5s}
+.item:hover .ph img{transform:scale(1.06) rotate(-3deg)}
+.item .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item small{color:#7a6e64}
+.item h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.item .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.item .ft b{font-size:18px}
+.item .ft a{background:#1a1410;color:#fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-size:14px;font-weight:600}
+</style>
+<main class="paper" id="treatments">
+  <div class="wrap">
+    <div class="head"><h2>Treatments</h2><a class="pill dark" href="#book">Book a consultation</a></div>
+    <div class="filters" id="filters"><span>FOR</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.visit{background:#1a1410}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:26px;padding:28px;background:rgba(255,255,255,.04)}
+.step b{display:block;font-size:42px;letter-spacing:-.04em;color:#e8cf9c;margin-bottom:10px;font-family:'Cormorant Garamond',Georgia,serif}
+.step h3{margin:0 0 6px;font-size:20px}
+.step p{margin:0;color:var(--mut)}
+.visit h2{color:#fff}
+.lead{max-width:58ch;color:var(--mut);font-size:18px;margin:18px 0 0}
+</style>
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="head"><h2>Your visit</h2></div>
+    <p class="lead">Every treatment starts with a conversation. We look at your skin, ask about your routine and build a plan that fits your schedule and budget, with no pressure to buy.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Free consultation</h3><p>Fifteen minutes with an esthetician to understand your skin and goals.</p></div>
+      <div class="step"><b>02</b><h3>Your treatment</h3><p>A calm private room, clear pricing before we start, and time to ask questions.</p></div>
+      <div class="step"><b>03</b><h3>Aftercare plan</h3><p>Simple at-home steps and a follow-up message a week later.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.book{background:linear-gradient(120deg,#3a1a10,#8a3a24 55%,#c96a2a);color:#fff}
+.book .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.book h2{font:600 clamp(40px,5.5vw,72px)/1 Manrope,Inter,sans-serif;letter-spacing:-.035em;margin:0 0 18px}
+.info{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:26px;display:grid;gap:14px}
+.info div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px}
+.info div:last-child{border:0;padding:0}
+.info span{color:rgba(255,255,255,.7)}
+@media(max-width:820px){.book .wrap{grid-template-columns:1fr}}
+footer{background:#0e0b09;color:var(--mut);font-size:14px}
+footer .wrap{padding-top:36px;padding-bottom:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="book" id="book">
+  <div class="wrap">
+    <div>
+      <h2>Your skin, on your schedule.</h2>
+      <p style="max-width:46ch;opacity:.85;margin:0 0 26px">Book online in under a minute or call the studio. New clients get a free 15-minute skin consultation.</p>
+      <a class="cta" href="#book">Book a visit <i>→</i></a>
+    </div>
+    <div class="info">
+      <div><span>Studio</span><b>Old Town Scottsdale, AZ</b></div>
+      <div><span>Phone</span><b>(480) 555-0142</b></div>
+      <div><span>Mon to Fri</span><b>9 am to 7 pm</b></div>
+      <div><span>Saturday</span><b>10 am to 4 pm</b></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© Aurelia Skin Studio</span><span>Concept website by <a href="index.html" style="color:inherit">Figueroa Studio</a>. Aurelia is a fictional business made as a design sample.</span></div></footer>
+
+<script>
+{
+const S = [
+  { id:'glow', name:'Golden Glow Facial', eb:['Signature facial','Vitamin C'], dur:'60 min', price:165, prod:'dropper', thumb:'dropper',
+    bg:['#120904','#4a2309','#a55a16'], lights:'#ffb45a', drops:['#ffd38a','#c96a10'],
+    fl:[['orange',30,15,11,-18],['orange',66,77,9,30],['flake',38,70,4,10],['flake',64,18,3,-30],['flake',72,40,2.6,40],['drop',43,15,3.2,0],['drop',68,58,2.4,0],['drop',37,46,1.8,0],['leaf',55,89,8,-60]] },
+  { id:'hydra', name:'Hydra Renewal', eb:['Deep hydration','Gentle exfoliation'], dur:'50 min', price:189, prod:'pump', thumb:'pump',
+    bg:['#03100f','#0b3a35','#1f7d72'], lights:'#8ff0e0', drops:['#e9fffb','#5fc8bb'],
+    fl:[['cucumber',33,18,10,20],['cucumber',69,74,9,-25],['leaf',64,16,9,35],['leaf',39,85,8,-140],['drop',44,13,3.4,0],['drop',66,60,2.6,0],['drop',37,56,2,0],['drop',72,34,1.6,0]] },
+  { id:'calm', name:'Calm Skin Ritual', eb:['Sensitive skin','Barrier care'], dur:'45 min', price:145, prod:'jar', thumb:'jar',
+    bg:['#14070a','#4a1822','#9a4656'], lights:'#ffb7c2', drops:['#fff1f3','#e79aa8'],
+    fl:[['petal',32,16,9,-20],['petal',66,15,7,40],['petal',68,75,10,-70],['petal',39,82,7,120],['leaf',71,46,6.5,20],['drop',45,11,2.6,0],['drop',62,67,2,0],['flake',37,40,2.4,20]] },
+];
+const CAT = [
+  ['Golden Glow Facial','Facials','60 min',165,'dropper','#f4e1c8'],['Hydra Renewal','Facials','50 min',189,'pump','#d6efeb'],
+  ['Calm Skin Ritual','Facials','45 min',145,'jar','#f5dde0'],['Brightening Peel','Peels','30 min',120,'dropper','#efe3d2'],
+  ['Barrier Repair Mask','Add-ons','15 min',45,'jar','#efe2e4'],['Express Hydration','Add-ons','20 min',65,'pump','#e1f0ee'],
+];
+const $ = (s) => document.querySelector(s);
+const bgs=$('#bgs'), stage=$('#stage'), rail=$('#rail'), bar=$('#bar'), hero=$('#hero');
+const rnd = (i) => { const x=Math.sin(i*99.13)*43758.5453; return x-Math.floor(x); };
+S.forEach((s,i)=>{
+  const d=document.createElement('div'); d.className='bg'; d.dataset.i=i;
+  d.style.background=`radial-gradient(55% 60% at 50% 55%,${s.bg[2]}55,transparent 70%),radial-gradient(80% 90% at 50% 30%,${s.bg[1]},${s.bg[0]} 75%)`;
+  let lights=''; for(let k=0;k<26;k++){ const sz=4+rnd(k+i*40)*26; lights+=`<i style="left:${rnd(k*3+i)*100}%;top:${30+rnd(k*7+i)*55}%;width:${sz}px;height:${sz}px;background:${s.lights};animation-delay:${-rnd(k)*6}s;opacity:${.15+rnd(k*5)*.5}"></i>`; }
+  d.innerHTML=lights+'<div class="mist"></div>'; bgs.appendChild(d);
+  const b=document.createElement('button'); b.className='card'; b.setAttribute('role','tab');
+  b.innerHTML=`<span class="th"><img src="${s.thumb}.webp" alt=""></span><span><b>${s.name}</b><small>from $${s.price}</small></span>`;
+  b.onclick=()=>{ show(i); restart(); }; rail.appendChild(b);
+  const sp=document.createElement('span'); sp.innerHTML='<i></i>'; bar.appendChild(sp);
+});
+let cur=-1, timer=null; const T=7000; bar.style.setProperty('--t', T/1000+'s');
+function els(s){
+  const out=[]; const p=document.createElement('div'); p.className='f prod';
+  p.style.cssText=`--x:50%;--y:54%;--w:${s.prod==='jar'?'min(30vw,330px)':'min(17vw,190px)'};--r:0deg;--ox:0;--oy:300;--depth:.5`;
+  p.innerHTML=`<img src="${s.prod}.webp" alt="${s.name} product">`; out.push(p);
+  s.fl.forEach(([n,x,y,w,r],k)=>{ const e=document.createElement('div'); e.className='f'+(x<42?' l':'');
+    const ox=(x-50)*14, oy=(y-50)*14; e.style.cssText=`--x:${x}%;--y:${y}%;--w:${w}vw;--r:${r}deg;--ox:${ox};--oy:${oy};--d:${6+rnd(k)*4}s;--dl:${-rnd(k+3)*5}s;--depth:${.6+rnd(k+9)*1.4};z-index:${w>6?4:1}`;
+    if(n==='drop'){ e.innerHTML=`<span class="drop" style="--c1:${s.drops[0]};--c2:${s.drops[1]}"></span>`; }
+    else e.innerHTML=`<img src="${n}.webp" alt="">`;
+    if(w<5) e.style.filter='blur(1px)'; if(w>11) e.style.filter='blur(.5px)';
+    out.push(e); });
+  return out;
+}
+function show(i){
+  if(i===cur) return; const s=S[i];
+  hero.classList.add('swap');
+  const old=[...stage.children]; old.forEach(e=>e.classList.add('hide')); setTimeout(()=>old.forEach(e=>e.remove()),800);
+  const fresh=els(s); fresh.forEach(e=>{ e.classList.add('hide'); stage.appendChild(e); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fresh.forEach((e,k)=>setTimeout(()=>e.classList.remove('hide'),120+k*45))));
+  document.querySelectorAll('.bg').forEach((b,k)=>b.classList.toggle('on',k===i));
+  [...rail.children].forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-selected',k===i); });
+  [...bar.children].forEach((b,k)=>{ b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on',k===i); });
+  setTimeout(()=>{ $('#eb').innerHTML=s.eb.map(t=>`<span>${t}</span>`).join(''); $('#title').textContent=s.name; $('#dur').textContent=s.dur;
+    $('#price').innerHTML=`Book · from $${s.price} <i>→</i>`; hero.classList.remove('swap'); }, cur<0?0:420);
+  cur=i;
+}
+function restart(){ clearInterval(timer); timer=setInterval(()=>show((cur+1)%S.length),T); }
+let mx=0,my=0;
+addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;
+  stage.querySelectorAll('.f').forEach(f=>{ const d=+getComputedStyle(f).getPropertyValue('--depth')||1; f.style.setProperty('--px',(-mx*40*d)+'px'); f.style.setProperty('--py',(-my*30*d)+'px'); }); });
+rail.addEventListener('pointerenter',()=>clearInterval(timer)); rail.addEventListener('pointerleave',restart);
+addEventListener('scroll',()=>$('#top').classList.toggle('solid',scrollY>40),{passive:true});
+show(0); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+// catalog
+const cats=['All',...new Set(CAT.map(c=>c[1]))]; let fil='All';
+const fl=$('#filters'); cats.forEach(c=>{ const b=document.createElement('button'); b.className='chip'+(c==='All'?' on':''); b.textContent=c; b.onclick=()=>{ fil=c; [...fl.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b)); grid(); }; fl.appendChild(b); });
+function grid(){ $('#grid').innerHTML=CAT.filter(c=>fil==='All'||c[1]===fil).map(([n,c,d,p,img,col])=>`<article class="item"><div class="ph" style="background:radial-gradient(circle at 50% 60%,#fff,${col} 70%)"><img src="${img}.webp" alt=""></div><div class="tx"><small>${c} · ${d}</small><h3>${n}</h3><div class="ft"><b>$${p}</b><a href="#book">Book</a></div></div></article>`).join(''); }
+grid();
+}
+</script>
+</body>
+</html>

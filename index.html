@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figueroa Studio · Websites and short videos for local businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bitter:wght@800&family=Cardo&family=Cormorant+Garamond:wght@500;600&family=Crimson+Text:ital@1&family=DM+Sans:wght@500;700&family=Fira+Sans:wght@800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#f4efe8;--mut:rgba(244,239,232,.68);--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.08);--acc:#e0485a;--paper:#f3efe9;--dark:#100d0b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:var(--ink);font:16px/1.55 Manrope,Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(16px,3vw,40px);transition:background .4s}
+header.solid{background:rgba(16,13,11,.75);backdrop-filter:blur(14px)}
+header nav{display:flex;gap:26px;font-size:15px}
+header nav a{text-decoration:none;opacity:.9}
+.logo{text-align:center;text-decoration:none;line-height:1}
+.logo small{display:block;font:600 10px/1 Manrope,Inter,sans-serif;letter-spacing:.5em;color:#d9b77a;margin-bottom:5px}
+.logo b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:#e8cf9c}
+.right{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:600;border:0}
+.red{background:var(--acc);color:#fff;box-shadow:0 0 28px rgba(224,72,90,.45)}
+.ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.langbtn{cursor:pointer}
+header .red .st{display:none}
+@media(max-width:820px){header .red .lt{display:none}header .red .st{display:inline}.logo b{font-size:24px}}
+@media(max-width:820px){.right .langbtn{display:inline-flex;padding:10px 12px}.right .langbtn span{display:none}header .red{font-size:14px;padding:10px 14px;white-space:nowrap}header{grid-template-columns:auto 1fr}header nav{display:none}.logo{text-align:left}.right .ghost:not(.langbtn){display:none}}
+</style>
+<header id="top">
+  <nav><a href="#services">Services</a><a href="#logos">Logos</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  <a class="logo" href="#"><small>STUDIO</small><b>FIGUEROA</b></a>
+  <div class="right"><button class="pill ghost langbtn" id="lang" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langlbl">Español</span></button><a class="pill ghost wa" href="https://wa.me/593989460782?text=Hi!%20I%27d%20like%20a%20free%20sample%20of%20my%20website." target="_blank" rel="noopener">WhatsApp</a><a class="pill red" href="#contact"><span class="lt">Get a free sample</span><span class="st">Free sample</span></a></div>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;transition:opacity 1s ease;opacity:0}
+.bg.on{opacity:1}
+.bg i{position:absolute;border-radius:50%;filter:blur(2px);animation:twinkle 6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}
+.mist{position:absolute;inset:auto -10% -10% -10%;height:45%;background:radial-gradient(60% 60% at 30% 70%,rgba(255,255,255,.12),transparent 70%),radial-gradient(50% 60% at 80% 80%,rgba(255,255,255,.08),transparent 70%);filter:blur(20px);animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(6%)}}
+.stage{position:absolute;inset:0;z-index:2}
+.f{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%) translate3d(var(--px,0px),var(--py,0px),0) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;will-change:transform}
+.f>img,.f>span,.f>.fl{display:block;width:100%;animation:drift var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes drift{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
+.f.hide{opacity:0;transform:translate(-50%,-50%) translate3d(calc(var(--ox) * 1px),calc(var(--oy) * 1px),0) rotate(calc(var(--r) + 30deg)) scale(.6)}
+.f.main{z-index:3;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.f.main>.fl{animation-duration:9s}
+@keyframes still{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.f.main>.fl{animation-name:still}
+.drop{aspect-ratio:1/1.15;border-radius:50%/60% 60% 40% 40%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 6%,transparent 14%),radial-gradient(circle at 60% 70%,var(--c1),var(--c2) 70%);box-shadow:inset -6px -10px 18px rgba(0,0,0,.25),inset 4px 6px 12px rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.35)}
+.chipf{display:inline-flex!important;width:auto!important;white-space:nowrap;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.hic{font:700 22px/1 Manrope,Inter,sans-serif;padding:12px 18px}
+/* device mockups */
+.combo{position:relative;width:100%}
+.laptop{position:relative;width:100%}
+.laptop .scr{border-radius:14px 14px 4px 4px;background:#0b0b0c;padding:2.2%;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.laptop .scr img,.laptop .scr .sk{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px}
+.laptop .base{height:14px;margin:0 -7%;background:linear-gradient(#cfd2d6,#8e9298);border-radius:0 0 18px 18px}
+.phone{position:absolute;right:-6%;bottom:-8%;width:27%;border-radius:22px;background:#0b0b0c;padding:2.2%;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15) inset}
+.phone img,.phone video,.phone .sk{display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:15px}
+.solo{width:100%;border-radius:34px;padding:3.5%;background:#0b0b0c;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset}
+.solo video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#000}
+.sk{background:linear-gradient(180deg,#f3efe9 0 100%);position:relative;overflow:hidden}
+.sk::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(#e0485a,#e0485a) 70% 7%/14% 5% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 8% 7%/18% 4% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 8% 24%/48% 9% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 8% 37%/36% 9% no-repeat,
+ linear-gradient(#b9aea2,#b9aea2) 8% 52%/40% 3% no-repeat,
+ linear-gradient(#b9aea2,#b9aea2) 8% 58%/34% 3% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 8% 70%/22% 7% no-repeat,
+ radial-gradient(circle at 75% 46%,#e8cf9c 0 16%,transparent 17%),
+ linear-gradient(#e7dfd5,#e7dfd5) 0 100%/100% 18% no-repeat}
+.phone .sk::before{background:
+ linear-gradient(#1a1410,#1a1410) 10% 6%/40% 3% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 10% 18%/80% 6% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 10% 26%/60% 6% no-repeat,
+ radial-gradient(circle at 50% 50%,#e8cf9c 0 22%,transparent 23%),
+ linear-gradient(#e0485a,#e0485a) 10% 78%/80% 7% no-repeat,
+ linear-gradient(#1a1410,#1a1410) 10% 88%/80% 7% no-repeat}
+.copy{position:absolute;z-index:4;left:clamp(16px,4vw,56px);top:50%;transform:translateY(-38%);max-width:min(440px,86vw)}
+.eyebrow{font-size:14px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.copy h1{font:600 clamp(42px,5.6vw,84px)/.98 Manrope,Inter,sans-serif;letter-spacing:-.035em;margin:14px 0 18px}
+.copy p{color:var(--mut);margin:0 0 20px;max-width:38ch}
+.copy h1,.copy .eyebrow,.copy .row,.copy p{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.swap .copy h1,.swap .copy .eyebrow,.swap .copy .row,.swap .copy p{opacity:0;transform:translateY(18px)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--paper);color:#1a1410;border-radius:999px;padding:10px 10px 10px 24px;font-weight:600;text-decoration:none;border:0}
+.cta i{width:40px;height:40px;border-radius:50%;background:#14100d;color:#fff;display:grid;place-items:center;font-style:normal}
+.rail{position:absolute;z-index:4;right:clamp(12px,3vw,40px);top:50%;transform:translateY(-45%);display:flex;flex-direction:column;gap:10px;width:min(300px,28vw)}
+.card{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(14px);text-align:left;transition:background .3s,transform .3s}
+.card:hover{transform:translateX(-4px)}
+.card.on{background:rgba(255,255,255,.2)}
+.card .th{width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;background:#000}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card b{display:block;font-weight:600;font-size:15px}
+.card small{color:var(--mut)}
+.bar{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px}
+.bar span{width:40px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar span i{display:block;height:100%;width:0;background:#fff}
+.bar span.on i{animation:fill var(--t,8s) linear forwards}
+@keyframes fill{to{width:100%}}
+.sound{position:absolute;z-index:5;left:50%;bottom:64px;transform:translateX(-50%);display:none}
+.sound.show{display:inline-flex}
+@media(max-width:820px){.rail{top:auto;bottom:56px;transform:none;left:16px;right:16px;width:auto;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:none;scroll-snap-align:start;padding-right:18px}.copy{top:92px;transform:none}.copy h1{font-size:40px}.copy p{display:none}.f.l{display:none}.f.main{--x:54%!important;--y:62%!important;--w:78vw!important}.f.main.v{--w:44vw!important}.sound{bottom:132px}}
+</style>
+<section class="hero" id="hero" aria-label="Selected work">
+  <div id="bgs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="copy">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="title"></h1>
+    <p id="desc"></p>
+    <div class="row" id="row"></div>
+  </div>
+  <button class="pill ghost sound" id="sound" type="button">Turn sound on</button>
+  <div class="rail" id="rail" role="tablist"></div>
+  <div class="bar" id="bar"></div>
+</section>
+
+<style>
+.paper{background:var(--paper);color:#1a1410;border-radius:36px 36px 0 0;margin-top:-36px;position:relative;z-index:5}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(16px,4vw,40px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.head h2{font:600 clamp(46px,7vw,96px)/.95 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:0}
+.lead{max-width:58ch;font-size:18px;margin:18px 0 0;color:#5f544b}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin-top:40px}
+.plan{background:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.plan.hl{background:#1a1410;color:#fff}
+.plan small{color:#8a7d72;font-weight:600;letter-spacing:.04em}
+.plan.hl small{color:#d9b77a}
+.plan h3{margin:0;font-size:26px;letter-spacing:-.02em}
+.plan .price{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.plan .price span{font-size:16px;font-weight:500;letter-spacing:0;opacity:.6}
+.plan ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#e0485a}
+.plan a{margin-top:auto;align-self:flex-start}
+.darkpill{background:#1a1410;color:#fff}
+.more{font-size:28px;letter-spacing:-.02em;margin:56px 0 18px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.extras div{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.extras small{color:#8a7d72;font-weight:600;letter-spacing:.04em}
+.extras b{font-size:20px;letter-spacing:-.01em}
+.extras p{margin:0;color:#5f544b;font-size:15px;flex:1}
+.extras span{font-size:24px;font-weight:700;letter-spacing:-.03em;margin-top:8px}
+.lightpill{background:#fff;color:#1a1410}
+</style>
+<main class="paper" id="services">
+  <div class="wrap">
+    <div class="head"><h2>Services</h2><a class="pill darkpill" href="#contact">Get a free sample</a></div>
+    <p class="lead">Simple, fixed prices. We build a sample for your business first, so you see exactly what you get before paying anything.</p>
+    <div class="plans">
+      <div class="plan"><small>WEBSITE</small><h3>Business website</h3><div class="price">$450 <span>one time</span></div>
+        <ul><li>Custom design with motion, like the samples above</li><li>Looks great on phones</li><li>Call, booking and map buttons</li><li>Domain and hosting included for the first year</li><li>Two rounds of changes</li></ul>
+        <a class="pill darkpill" href="#contact">Start with a free sample</a></div>
+      <div class="plan hl"><small>MOST CHOSEN</small><h3>Launch bundle</h3><div class="price">$520 <span>website + 3 videos</span></div>
+        <ul><li>Everything in the website plan</li><li>One video free: 3 videos for the price of 2</li><li>Three short animated videos about your services</li><li>Ready for Instagram, TikTok, YouTube and Facebook</li></ul>
+        <a class="pill lightpill" href="#contact">Start with a free sample</a></div>
+      <div class="plan"><small>VIDEO</small><h3>Short animated videos</h3><div class="price">$35 <span>per video</span></div>
+        <ul><li>20 to 30 seconds, vertical</li><li>Script, voiceover and captions included</li><li>Explains one service or answers one common question</li><li>Monthly packs available</li></ul>
+        <a class="pill darkpill" href="#contact">Ask about videos</a></div>
+    </div>
+    <h3 class="more">More services</h3>
+    <div class="extras">
+      <div><small>BRANDING</small><b>Logo design</b><p>An original logo in color, black and white, and every size you need for signs, web and social media.</p><span>$50</span></div>
+      <div><small>SOCIAL MEDIA</small><b>Social media kit</b><p>Profile picture, cover images for Facebook and YouTube, and 5 post templates in your colors.</p><span>$35</span></div>
+      <div><small>GOOGLE</small><b>Google Business Profile</b><p>We set up or improve your profile so people find you on Google Maps: photos, hours, services and description.</p><span>$40</span></div>
+      <div><small>MONTHLY</small><b>Website care</b><p>Text and photo updates, new offers and small changes every month, so your site never looks old.</p><span>$20 / month</span></div>
+    </div>
+  </div>
+</main>
+
+
+<style>
+.logos{background:var(--paper);color:#1a1410}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:34px}
+.lg figure{margin:0;border-radius:24px;overflow:hidden;border:1px solid #e4dbd0;transition:transform .35s}
+.lg figure:hover{transform:translateY(-5px)}
+.lg svg{display:block;width:100%;height:auto}
+.lg figcaption{background:#fff;padding:12px 16px;font-size:14px;color:#5f544b;border-top:1px solid #eee6dc}
+.note{font-size:14px;color:#8a7d72;margin-top:16px}
+</style>
+<section class="logos" id="logos">
+  <div class="wrap" style="padding-top:0">
+    <div class="head"><h2>Logos</h2><a class="pill darkpill" href="#contact">Get your logo · $50</a></div>
+    <p class="lead">Clean, original logos that work on a storefront sign, a truck, a business card and a phone screen.</p>
+    <div class="lg"><figure style="background:#ffffff"><svg viewBox="0 0 320 200" role="img" aria-label="Summit Roofing Co. logo concept"><circle cx="92" cy="74" r="15" fill="#f59e2b"/><path d="M20 134 L68 86 L116 134" fill="none" stroke="#14294a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 134 L68 112 L90 134" fill="none" stroke="#f59e2b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><text x="134" y="110" font-family="Anton,Impact,sans-serif" font-size="50" fill="#14294a">SUMMIT</text><text x="136" y="134" font-family="'DM Sans',sans-serif" font-weight="700" font-size="13" letter-spacing="4.2" fill="#f59e2b">ROOFING CO.</text></svg><figcaption>Summit Roofing Co.</figcaption></figure><figure style="background:#f6efe6"><svg viewBox="0 0 320 200" role="img" aria-label="Maple & Bean logo concept"><path d="M128 72 h64 v32 a32 32 0 0 1 -64 0 z" fill="#5b3a29"/><path d="M192 80 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke="#5b3a29" stroke-width="7"/><path d="M148 60 c-8 -10 8 -16 0 -28 M164 60 c-8 -10 8 -16 0 -28 M180 60 c-8 -10 8 -16 0 -28" fill="none" stroke="#c9873e" stroke-width="5" stroke-linecap="round"/><ellipse cx="160" cy="95" rx="9" ry="13" fill="#f6efe6"/><path d="M160 83 q-5 12 0 24" fill="none" stroke="#5b3a29" stroke-width="3"/><text x="160" y="166" text-anchor="middle" font-family="'Crimson Text',Georgia,serif" font-style="italic" font-size="36" fill="#3b2418">Maple &amp; Bean</text><text x="160" y="186" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="700" font-size="10" letter-spacing="4" fill="#c9873e">COFFEE HOUSE</text></svg><figcaption>Maple & Bean</figcaption></figure><figure style="background:#eaf6f5"><svg viewBox="0 0 320 200" role="img" aria-label="Cedar Smile Dental logo concept"><path d="M44 72 C44 58 58 54 66 61 C74 54 88 58 88 72 C88 88 84 98 82 115 C81 124 73 126 71 115 L66 99 L61 115 C59 126 51 124 50 115 C48 98 44 88 44 72 Z" fill="#11847a"/><path d="M84 58 C88 44 102 40 110 42 C108 54 98 62 84 58 Z" fill="#7cc49a"/><path d="M84 58 L104 46" stroke="#eaf6f5" stroke-width="2"/><text x="116" y="104" font-family="'DM Sans',sans-serif" font-weight="700" font-size="29" fill="#0d5f58">Cedar Smile</text><text x="118" y="126" font-family="'DM Sans',sans-serif" font-weight="500" font-size="11" letter-spacing="6" fill="#11847a">FAMILY DENTAL</text></svg><figcaption>Cedar Smile Dental</figcaption></figure><figure style="background:#ffffff"><svg viewBox="0 0 320 200" role="img" aria-label="Greenline Lawn & Landscape logo concept"><circle cx="68" cy="98" r="46" fill="none" stroke="#2f8a3c" stroke-width="4"/><path d="M68 128 C40 112 44 76 86 62 C92 98 86 118 68 128 Z" fill="#2f8a3c"/><path d="M68 128 C70 106 74 90 84 70" fill="none" stroke="#e8f4e4" stroke-width="3" stroke-linecap="round"/><path d="M30 128 H106" stroke="#8cc63f" stroke-width="5" stroke-linecap="round"/><text x="128" y="104" font-family="Bitter,Georgia,serif" font-weight="800" font-size="31" fill="#1f6b2c">GREENLINE</text><text x="130" y="126" font-family="'DM Sans',sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.3" fill="#5aa457">LAWN &amp; LANDSCAPE</text></svg><figcaption>Greenline Lawn & Landscape</figcaption></figure><figure style="background:#7a2533"><svg viewBox="0 0 320 200" role="img" aria-label="Rise & Crumb Bakery logo concept"><ellipse cx="160" cy="100" rx="138" ry="84" fill="none" stroke="#f3d9a4" stroke-width="3"/><ellipse cx="160" cy="100" rx="128" ry="74" fill="none" stroke="#f3d9a4" stroke-width="1.2"/><path d="M160 30 V70" stroke="#f3d9a4" stroke-width="3"/><ellipse cx="167" cy="34" rx="5" ry="9" transform="rotate(30 167 34)" fill="#f3d9a4"/><ellipse cx="153" cy="41" rx="5" ry="9" transform="rotate(-30 153 41)" fill="#f3d9a4"/><ellipse cx="167" cy="48" rx="5" ry="9" transform="rotate(30 167 48)" fill="#f3d9a4"/><ellipse cx="153" cy="55" rx="5" ry="9" transform="rotate(-30 153 55)" fill="#f3d9a4"/><ellipse cx="167" cy="62" rx="5" ry="9" transform="rotate(30 167 62)" fill="#f3d9a4"/><text x="160" y="118" text-anchor="middle" font-family="Cardo,Georgia,serif" font-size="38" fill="#fff4dd">Rise &amp; Crumb</text><text x="160" y="142" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="5" fill="#f3d9a4">ARTISAN BAKERY</text></svg><figcaption>Rise & Crumb Bakery</figcaption></figure><figure style="background:#16181c"><svg viewBox="0 0 320 200" role="img" aria-label="Ironside Auto Repair logo concept"><path d="M70 54 L106 66 V98 C106 122 90 138 70 146 C50 138 34 122 34 98 V66 Z" fill="#d63a2f"/><g transform="rotate(-45 70 100)"><rect x="66" y="80" width="8" height="46" rx="4" fill="#fff"/><path d="M70 64 a14 14 0 1 0 0.1 0 z M64 64 v12 h12 v-12 z" fill="#fff" fill-rule="evenodd"/></g><text x="124" y="106" font-family="'Archivo Black',Arial Black,sans-serif" font-size="32" fill="#fff">IRONSIDE</text><text x="126" y="128" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="5.6" fill="#d63a2f">AUTO REPAIR</text></svg><figcaption>Ironside Auto Repair</figcaption></figure><figure style="background:#f3ecff"><svg viewBox="0 0 320 200" role="img" aria-label="Tidy Tails Grooming logo concept"><ellipse cx="70" cy="112" rx="20" ry="17" fill="#7b3fe4"/><circle cx="46" cy="88" r="9" fill="#7b3fe4"/><circle cx="60" cy="74" r="9" fill="#7b3fe4"/><circle cx="80" cy="74" r="9" fill="#7b3fe4"/><circle cx="94" cy="88" r="9" fill="#7b3fe4"/><path d="M70 120 c-6 -6 -12 -10 -6 -14 c3 -2 6 0 6 2 c0 -2 3 -4 6 -2 c6 4 0 8 -6 14z" fill="#f3ecff"/><text x="120" y="104" font-family="'Fira Sans',sans-serif" font-weight="800" font-size="34" fill="#5523b8">Tidy Tails</text><text x="122" y="126" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="4.4" fill="#7b3fe4">PET GROOMING</text></svg><figcaption>Tidy Tails Grooming</figcaption></figure><figure style="background:#0f0f10"><svg viewBox="0 0 320 200" role="img" aria-label="Fade Theory Barbers logo concept"><rect x="52" y="48" width="36" height="104" rx="18" fill="#fff"/><clipPath id="pole"><rect x="56" y="52" width="28" height="96" rx="14"/></clipPath><g clip-path="url(#pole)"><rect x="40" y="36" width="60" height="8" transform="rotate(-30 70 40)" fill="#2a5bd7"/><rect x="40" y="54" width="60" height="8" transform="rotate(-30 70 58)" fill="#d63a2f"/><rect x="40" y="72" width="60" height="8" transform="rotate(-30 70 76)" fill="#2a5bd7"/><rect x="40" y="90" width="60" height="8" transform="rotate(-30 70 94)" fill="#d63a2f"/><rect x="40" y="108" width="60" height="8" transform="rotate(-30 70 112)" fill="#2a5bd7"/><rect x="40" y="126" width="60" height="8" transform="rotate(-30 70 130)" fill="#d63a2f"/><rect x="40" y="144" width="60" height="8" transform="rotate(-30 70 148)" fill="#2a5bd7"/><rect x="40" y="162" width="60" height="8" transform="rotate(-30 70 166)" fill="#d63a2f"/></g><circle cx="70" cy="44" r="7" fill="#d9b77a"/><circle cx="70" cy="156" r="7" fill="#d9b77a"/><text x="106" y="106" font-family="Anton,Impact,sans-serif" font-size="37" fill="#fff" letter-spacing="1">FADE THEORY</text><text x="108" y="128" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="6" fill="#d9b77a">BARBERSHOP</text></svg><figcaption>Fade Theory Barbers</figcaption></figure><figure style="background:#eef5ff"><svg viewBox="0 0 320 200" role="img" aria-label="Clearflow Plumbing logo concept"><path d="M26 74 H64 a26 26 0 0 1 26 26 V138" fill="none" stroke="#14294a" stroke-width="16" stroke-linecap="round"/><path d="M26 74 H64 a26 26 0 0 1 26 26 V138" fill="none" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/><path d="M106 96 c0 -10 10 -20 10 -28 c0 8 10 18 10 28 a10 10 0 0 1 -20 0 z" fill="#2f6fd6"/><text x="138" y="106" font-family="'Archivo Black',Arial Black,sans-serif" font-size="27" fill="#14294a">CLEARFLOW</text><text x="140" y="128" font-family="'DM Sans',sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.6" fill="#2f6fd6">PLUMBING &amp; DRAINS</text></svg><figcaption>Clearflow Plumbing</figcaption></figure><figure style="background:#e9f8f3"><svg viewBox="0 0 320 200" role="img" aria-label="Fresh Nest Cleaning logo concept"><path d="M28 108 L70 72 L112 108" fill="none" stroke="#0f8f74" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 104 V138 H100 V104" fill="none" stroke="#0f8f74" stroke-width="10" stroke-linejoin="round"/><path d="M70 104 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#f2b84b"/><path d="M100 56 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#f2b84b"/><text x="128" y="104" font-family="'Fira Sans',sans-serif" font-weight="800" font-size="32" fill="#0b6b57">Fresh Nest</text><text x="130" y="126" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="4.6" fill="#0f8f74">HOME CLEANING</text></svg><figcaption>Fresh Nest Cleaning</figcaption></figure><figure style="background:#111214"><svg viewBox="0 0 320 200" role="img" aria-label="Northside Fitness Club logo concept"><path d="M52 78 a18 18 0 0 1 36 0" fill="none" stroke="#f5c518" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="110" r="34" fill="#f5c518"/><rect x="58" y="104" width="24" height="10" rx="3" fill="#111214"/><text x="120" y="106" font-family="Anton,Impact,sans-serif" font-size="42" fill="#fff" letter-spacing="1">NORTHSIDE</text><text x="122" y="128" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="6.4" fill="#f5c518">FITNESS CLUB</text></svg><figcaption>Northside Fitness Club</figcaption></figure><figure style="background:#fbf3e3"><svg viewBox="0 0 320 200" role="img" aria-label="Casa Verde Taquería logo concept"><path d="M26 122 a44 44 0 0 1 88 0 z" fill="#f2b543"/><path d="M34 106 q8 -10 16 -2 q8 -12 18 -4 q10 -12 20 -2 q8 -8 16 4" fill="none" stroke="#3f9b45" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="114" r="4" fill="#d6402f"/><circle cx="70" cy="110" r="4" fill="#d6402f"/><circle cx="90" cy="114" r="4" fill="#d6402f"/><path d="M26 122 h88" stroke="#c98a1a" stroke-width="3"/><text x="132" y="104" font-family="'Crimson Text',Georgia,serif" font-style="italic" font-size="38" fill="#2f6b34">Casa Verde</text><text x="134" y="126" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" letter-spacing="6" fill="#d6402f">TAQUERÍA</text></svg><figcaption>Casa Verde Taquería</figcaption></figure></div>
+    <p class="note">Logo concepts made for fictional businesses, to show our style.</p>
+  </div>
+</section>
+<style>
+.how{background:#1a1410}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:26px;padding:28px;background:rgba(255,255,255,.04)}
+.step b{display:block;font:600 44px/1 'Cormorant Garamond',Georgia,serif;color:#e8cf9c;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:20px}
+.step p{margin:0;color:var(--mut)}
+.how .lead{color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:56px}
+.trust div{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:22px;background:rgba(255,255,255,.06)}
+.trust i{flex:none;width:34px;height:34px;border-radius:50%;background:#e0485a;display:grid;place-items:center;font-style:normal;font-weight:700}
+.trust b{display:block}
+.trust span{color:var(--mut);font-size:15px}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2></div>
+    <p class="lead">No contracts, no deposits. You decide after you see your own website.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Free sample</h3><p>We design a sample of your website with your name, services and photos.</p></div>
+      <div class="step"><b>02</b><h3>Your feedback</h3><p>You tell us what to change. We adjust it until it feels like your business.</p></div>
+      <div class="step"><b>03</b><h3>Pay and launch</h3><p>Only when you love it, you pay and we put it live on your domain.</p></div>
+      <div class="step"><b>04</b><h3>Keep growing</h3><p>Optional short videos every month to bring new customers from social media.</p></div>
+    </div>
+    <div class="trust">
+      <div><i>✓</i><p><b>See it before you pay</b><span>Your sample is free. If it is not for you, you owe nothing.</span></p></div>
+      <div><i>✓</i><p><b>Fixed price, in writing</b><span>The price we quote is the price you pay. No hidden fees.</span></p></div>
+      <div><i>✓</i><p><b>You own everything</b><span>Your domain, your files and your accounts stay in your name.</span></p></div>
+      <div><i>✓</i><p><b>Fast, clear replies</b><span>Talk to us in English on WhatsApp during US business hours.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--paper);color:#1a1410}
+.qs{margin-top:34px;display:grid;gap:10px}
+details{background:#fff;border-radius:22px;padding:20px 24px}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:#5f544b;max-width:70ch}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="qs">
+      <details><summary>Do I have to pay anything upfront?</summary><p>No. We build your sample first. You only pay once you approve the final website.</p></details>
+      <details><summary>How long does it take?</summary><p>Your free sample is usually ready in 2 to 3 days. After you approve it, we launch within a week.</p></details>
+      <details><summary>Where are you based?</summary><p>We are a small remote studio in Guayaquil, Ecuador. We work with businesses across the United States, in English, and keep US business hours.</p></details>
+      <details><summary>How do I pay?</summary><p>By PayPal or bank transfer, after you approve your website. You get a simple invoice.</p></details>
+      <details><summary>Are the domain and hosting included?</summary><p>Yes. Your website includes the domain and hosting for the first year, and the domain is registered in your name so you always stay in control. After the first year you only pay the yearly renewal, and we tell you the exact cost before it is due. If you already have a domain, we use yours.</p></details>
+      <details><summary>What do the short videos look like?</summary><p>Like the animated short above: 20 to 30 seconds, vertical, with voiceover and captions, made to explain one of your services in a way people stop to watch.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:linear-gradient(120deg,#2a0a0e,#8a1f2c 55%,#e0485a);color:#fff;text-align:center}
+.contact h2{font:600 clamp(40px,6vw,84px)/1 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:0 auto 18px;max-width:14ch}
+.contact p{max-width:52ch;margin:0 auto 30px;opacity:.88;font-size:18px}
+.contact .row{justify-content:center}
+footer{background:#0b0908;color:var(--mut);font-size:14px}
+footer .wrap{padding-top:34px;padding-bottom:34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want to see your website first?</h2>
+    <p>Send us your business name and city. We will build a free sample and send you the link. No payment, no commitment.</p>
+    <div class="row"><a class="cta wa" href="https://wa.me/593989460782?text=Hi!%20I%27d%20like%20a%20free%20sample%20of%20my%20website." target="_blank" rel="noopener">Message us on WhatsApp <i>→</i></a></div>
+    <p style="margin:22px auto 0;font-size:16px;opacity:.8">WhatsApp: +593 98 946 0782 · Email: <a href="mailto:jordan@figueroastudio.online" style="color:inherit">jordan@figueroastudio.online</a></p>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Figueroa Studio · Guayaquil, Ecuador</span><span>Websites and short videos for local businesses in the US</span></div></footer>
+
+<script>
+{
+const AURELIA = 'aurelia.html';
+let LANG = 'en'; try{ LANG = location.hash==='#es' ? 'es' : (localStorage.getItem('fs-lang') || 'en'); }catch(e){ if(location.hash==='#es') LANG='es'; }
+const V = (s) => LANG==='es' && s.es ? Object.assign({}, s, s.es) : s;
+const S = [
+  { name:'Aurelia Skin Studio', eb:['Website','Skin clinic · concept'], desc:'A cinematic website for a skin clinic: every treatment gets its own scene, with booking one tap away.',
+    tags:['Website'], cta:['View live site', AURELIA], thumb:'aurelia-desktop.jpg',
+    main:`<div class="combo"><div class="laptop"><div class="scr"><img src="aurelia-desktop.jpg" alt="Aurelia website on a laptop"></div><div class="base"></div></div><div class="phone"><img src="aurelia-mobile.jpg" alt="Aurelia website on a phone"></div></div>`, w:'min(36vw,520px)',
+    bg:['#120904','#4a2309','#a55a16'], lights:'#ffb45a', drops:['#ffd38a','#c96a10'],
+    fl:[['img:orange',30,16,9,-18],['img:petal',70,18,6,30],['img:flake',38,74,3.4,10],['img:flake',66,80,2.6,-30],['drop',44,12,2.6,0],['drop',70,64,2,0],['img:leaf',57,90,7,-60]] },
+  { name:'Hiccups for 68 years', eb:['Animated short','25 seconds'], desc:'A short animated video with voiceover and captions. The same style explains a service, a treatment or a product.',
+    tags:['Short video'], cta:['Watch with sound', 'sound'], thumb:'poster.jpg', video:true,
+    main:`<div class="solo"><video src="hiccups.mp4" poster="poster.jpg" muted loop playsinline preload="auto"></video></div>`, w:'min(17vw,250px)',
+    bg:['#04112a','#0d3a7a','#2a86e8'], lights:'#9fd4ff', drops:['#eaf7ff','#5fb3ff'],
+    fl:[['img:ppd',36,22,7,-10],['chip:hic!',64,22,0,8],['chip:hic!',36,72,0,-10],['drop',42,12,2.4,0],['drop',64,66,3,0],['drop',70,40,1.8,0],['chip:68 years',66,82,0,4]] },
+  { name:'Your business, next', eb:['Free sample','Ready in 2 to 3 days'], desc:'Tell us your business name and city. We design a sample of your new website before you pay anything.',
+    tags:['Website', 'Videos'], cta:['Get your free sample', '#contact'], thumb:null,
+    main:`<div class="combo"><div class="laptop"><div class="scr"><div class="sk"></div></div><div class="base"></div></div><div class="phone"><div class="sk"></div></div></div>`, w:'min(36vw,520px)',
+    bg:['#14050a','#4a0f1c','#c23447'], lights:'#ffb1bd', drops:['#fff0f2','#e0485a'],
+    fl:[['chip:📍 Get directions',34,20,0,-6],['chip:Book online',66,16,0,6],['chip:Call now',68,78,0,-4],['chip:Mobile ready',36,76,0,5],['drop',44,10,2.2,0],['drop',70,46,1.8,0]] },
+];
+const $ = (s) => document.querySelector(s);
+const bgs=$('#bgs'), stage=$('#stage'), rail=$('#rail'), bar=$('#bar'), hero=$('#hero'), snd=$('#sound');
+const rnd = (i) => { const x=Math.sin(i*99.13)*43758.5453; return x-Math.floor(x); };
+S.forEach((s,i)=>{
+  const d=document.createElement('div'); d.className='bg';
+  d.style.background=`radial-gradient(55% 60% at 50% 55%,${s.bg[2]}55,transparent 70%),radial-gradient(80% 90% at 50% 30%,${s.bg[1]},${s.bg[0]} 75%)`;
+  let l=''; for(let k=0;k<26;k++){ const z=4+rnd(k+i*40)*26; l+=`<i style="left:${rnd(k*3+i)*100}%;top:${30+rnd(k*7+i)*55}%;width:${z}px;height:${z}px;background:${s.lights};animation-delay:${-rnd(k)*6}s;opacity:${.15+rnd(k*5)*.45}"></i>`; }
+  d.innerHTML=l+'<div class="mist"></div>'; bgs.appendChild(d);
+  const b=document.createElement('button'); b.className='card'; b.type='button'; b.setAttribute('role','tab');
+  const th = s.thumb ? `<img src="${s.thumb}" alt="">` : `<span style="display:grid;place-items:center;height:100%;background:#e0485a;font-weight:700">+</span>`;
+  b.innerHTML=`<span class="th">${th}</span><span><b>${s.name}</b><small>${s.eb[0]}</small></span>`;
+  b.onclick=()=>{ show(i); restart(); }; rail.appendChild(b);
+  const sp=document.createElement('span'); sp.innerHTML='<i></i>'; bar.appendChild(sp);
+});
+let cur=-1, timer=null; const T=8000; bar.style.setProperty('--t', T/1000+'s');
+function els(s){
+  s=V(s); const out=[]; const m=document.createElement('div'); m.className='f main'+(s.video?' v':'');
+  m.style.cssText=`--x:${s.video?52:55}%;--y:54%;--w:${s.w};--r:0deg;--ox:0;--oy:260;--depth:.35`;
+  m.innerHTML=`<div class="fl">${s.main}</div>`; out.push(m);
+  s.fl.forEach(([n,x,y,w,r],k)=>{ const e=document.createElement('div'); e.className='f'+(x<42?' l':'');
+    e.style.cssText=`--x:${x}%;--y:${y}%;--w:${w?w+'vw':'auto'};--r:${r}deg;--ox:${(x-50)*14};--oy:${(y-50)*14};--d:${6+rnd(k)*4}s;--dl:${-rnd(k+3)*5}s;--depth:${.6+rnd(k+9)*1.4};z-index:${w>6||!w?4:1}`;
+    if(n==='drop') e.innerHTML=`<span class="drop" style="--c1:${s.drops[0]};--c2:${s.drops[1]}"></span>`;
+    else if(n.startsWith('chip:')){ const tx=n.slice(5); e.innerHTML=`<span class="chipf${n==='chip:hic!'?' hic':''}">${LANG==='es'&&CHIPS_ES[tx]?CHIPS_ES[tx]:tx}</span>`; }
+    else e.innerHTML=`<img src="${n.slice(4)}.webp" alt="">`;
+    if(w && w<3.5) e.style.filter='blur(1px)';
+    out.push(e); });
+  return out;
+}
+function show(i){
+  if(i===cur) return; const s=V(S[i]);
+  hero.classList.add('swap');
+  const old=[...stage.children]; old.forEach(e=>e.classList.add('hide')); setTimeout(()=>old.forEach(e=>e.remove()),800);
+  const fresh=els(s); fresh.forEach(e=>{ e.classList.add('hide'); stage.appendChild(e); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fresh.forEach((e,k)=>setTimeout(()=>e.classList.remove('hide'),120+k*45))));
+  const v=stage.querySelector('video'); if(v){ v.muted=true; v.play().catch(()=>{}); }
+  snd.classList.toggle('show', !!s.video); snd.textContent=LANG==='es'?'Activar sonido':'Turn sound on';
+  document.querySelectorAll('.bg').forEach((b,k)=>b.classList.toggle('on',k===i));
+  [...rail.children].forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-selected',k===i); });
+  [...bar.children].forEach((b,k)=>{ b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on',k===i); });
+  setTimeout(()=>{
+    $('#eb').innerHTML=s.eb.map(t=>`<span>${t}</span>`).join(''); $('#title').textContent=s.name; $('#desc').textContent=s.desc;
+    const c = s.cta[1]==='sound' ? `<button class="cta" type="button" id="cta">${s.cta[0]} <i>♪</i></button>` : `<a class="cta" id="cta" href="${s.cta[1]}"${s.cta[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${s.cta[0]} <i>→</i></a>`;
+    $('#row').innerHTML = s.tags.map(t=>`<span class="tag">${t}</span>`).join('') + c;
+    if(s.cta[1]==='sound') $('#cta').onclick=toggleSound;
+    hero.classList.remove('swap'); }, cur<0?0:420);
+  cur=i;
+}
+function toggleSound(){ const v=stage.querySelector('video'); if(!v) return; v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.play().catch(()=>{}); clearInterval(timer); } snd.textContent=LANG==='es'?(v.muted?'Activar sonido':'Silenciar'):(v.muted?'Turn sound on':'Mute'); }
+snd.onclick=toggleSound;
+function restart(){ clearInterval(timer); timer=setInterval(()=>{ const v=stage.querySelector('video'); if(v && !v.muted) return; show((cur+1)%S.length); },T); }
+addEventListener('pointermove',e=>{ const mx=e.clientX/innerWidth-.5, my=e.clientY/innerHeight-.5;
+  stage.querySelectorAll('.f').forEach(f=>{ const d=+getComputedStyle(f).getPropertyValue('--depth')||1; f.style.setProperty('--px',(-mx*40*d)+'px'); f.style.setProperty('--py',(-my*30*d)+'px'); }); });
+rail.addEventListener('pointerenter',()=>clearInterval(timer)); rail.addEventListener('pointerleave',restart);
+addEventListener('scroll',()=>$('#top').classList.toggle('solid',scrollY>40),{passive:true});
+
+// ---------- English / Español ----------
+const ES = {"Services": "Servicios", "How it works": "Cómo funciona", "FAQ": "Preguntas", "Get a free sample": "Pide una muestra gratis", "Turn sound on": "Activar sonido", "Mute": "Silenciar", "Simple, fixed prices. We build a sample for your business first, so you see exactly what you get before paying anything.": "Precios simples y fijos. Primero hacemos una muestra para tu negocio, así ves exactamente lo que recibes antes de pagar nada.", "WEBSITE": "PÁGINA WEB", "Business website": "Página web para tu negocio", "one time": "pago único", "Custom design with motion, like the samples above": "Diseño a medida con animaciones, como las muestras de arriba", "Looks great on phones": "Se ve perfecta en el celular", "Call, booking and map buttons": "Botones para llamar, reservar y ver el mapa", "Domain and hosting included for the first year": "Dominio y hosting incluidos el primer año", "Two rounds of changes": "Dos rondas de cambios", "Start with a free sample": "Empieza con una muestra gratis", "MOST CHOSEN": "EL MÁS ELEGIDO", "Launch bundle": "Paquete de lanzamiento", "website + 3 videos": "web + 3 videos", "Everything in the website plan": "Todo lo del plan de página web", "One video free: 3 videos for the price of 2": "Un video gratis: 3 videos por el precio de 2", "Three short animated videos about your services": "Tres videos animados cortos sobre tus servicios", "Ready for Instagram, TikTok, YouTube and Facebook": "Listos para Instagram, TikTok, YouTube y Facebook", "Short animated videos": "Videos animados cortos", "per video": "por video", "20 to 30 seconds, vertical": "De 20 a 30 segundos, en vertical", "Script, voiceover and captions included": "Guion, voz y subtítulos incluidos", "Explains one service or answers one common question": "Explica un servicio o responde una pregunta frecuente", "Monthly packs available": "Paquetes mensuales disponibles", "Ask about videos": "Pregunta por los videos", "More services": "Más servicios", "BRANDING": "MARCA", "Logo design": "Diseño de logo", "An original logo in color, black and white, and every size you need for signs, web and social media.": "Un logo original a color, en blanco y negro, y en todos los tamaños que necesitas para letreros, web y redes sociales.", "SOCIAL MEDIA": "REDES SOCIALES", "Social media kit": "Kit para redes sociales", "Profile picture, cover images for Facebook and YouTube, and 5 post templates in your colors.": "Foto de perfil, portadas para Facebook y YouTube, y 5 plantillas de publicaciones con tus colores.", "Google Business Profile": "Perfil de Google", "We set up or improve your profile so people find you on Google Maps: photos, hours, services and description.": "Creamos o mejoramos tu perfil para que te encuentren en Google Maps: fotos, horarios, servicios y descripción.", "MONTHLY": "MENSUAL", "Website care": "Mantenimiento de la web", "Text and photo updates, new offers and small changes every month, so your site never looks old.": "Cambios de textos y fotos, nuevas ofertas y pequeños ajustes cada mes, para que tu web nunca se vea vieja.", "$20 / month": "$20 / mes", "Get your logo · $50": "Pide tu logo · $50", "Clean, original logos that work on a storefront sign, a truck, a business card and a phone screen.": "Logos limpios y originales que funcionan en un letrero, un camión, una tarjeta de presentación y la pantalla de un celular.", "Logo concepts made for fictional businesses, to show our style.": "Conceptos de logo hechos para negocios ficticios, para mostrar nuestro estilo.", "No contracts, no deposits. You decide after you see your own website.": "Sin contratos ni anticipos. Decides después de ver tu propia página web.", "Free sample": "Muestra gratis", "We design a sample of your website with your name, services and photos.": "Diseñamos una muestra de tu web con tu nombre, tus servicios y tus fotos.", "Your feedback": "Tus comentarios", "You tell us what to change. We adjust it until it feels like your business.": "Nos dices qué cambiar y lo ajustamos hasta que se sienta como tu negocio.", "Pay and launch": "Pagas y la publicamos", "Only when you love it, you pay and we put it live on your domain.": "Solo cuando te encante, pagas y la publicamos en tu dominio.", "Keep growing": "Sigue creciendo", "Optional short videos every month to bring new customers from social media.": "Videos cortos cada mes, si quieres, para atraer clientes nuevos desde las redes sociales.", "See it before you pay": "Mírala antes de pagar", "Your sample is free. If it is not for you, you owe nothing.": "Tu muestra es gratis. Si no es para ti, no debes nada.", "Fixed price, in writing": "Precio fijo, por escrito", "The price we quote is the price you pay. No hidden fees.": "El precio que te damos es el que pagas. Sin cargos ocultos.", "You own everything": "Todo es tuyo", "Your domain, your files and your accounts stay in your name.": "Tu dominio, tus archivos y tus cuentas quedan a tu nombre.", "Fast, clear replies": "Respuestas rápidas y claras", "Talk to us in English on WhatsApp during US business hours.": "Escríbenos por WhatsApp, en español o inglés, en horario de oficina de EE. UU.", "Questions": "Preguntas", "Do I have to pay anything upfront?": "¿Tengo que pagar algo por adelantado?", "No. We build your sample first. You only pay once you approve the final website.": "No. Primero hacemos tu muestra. Solo pagas cuando apruebas la web final.", "How long does it take?": "¿Cuánto tiempo toma?", "Your free sample is usually ready in 2 to 3 days. After you approve it, we launch within a week.": "Tu muestra gratis suele estar lista en 2 a 3 días. Después de que la apruebes, la publicamos en menos de una semana.", "Where are you based?": "¿Dónde están ubicados?", "We are a small remote studio in Guayaquil, Ecuador. We work with businesses across the United States, in English, and keep US business hours.": "Somos un estudio pequeño y remoto en Guayaquil, Ecuador. Trabajamos con negocios de todo Estados Unidos, en inglés y en español, en horario de EE. UU.", "How do I pay?": "¿Cómo pago?", "By PayPal or bank transfer, after you approve your website. You get a simple invoice.": "Por PayPal o transferencia bancaria, después de aprobar tu web. Recibes una factura sencilla.", "Are the domain and hosting included?": "¿El dominio y el hosting están incluidos?", "Yes. Your website includes the domain and hosting for the first year, and the domain is registered in your name so you always stay in control. After the first year you only pay the yearly renewal, and we tell you the exact cost before it is due. If you already have a domain, we use yours.": "Sí. Tu web incluye el dominio y el hosting durante el primer año, y el dominio queda registrado a tu nombre para que siempre tengas el control. Después del primer año solo pagas la renovación anual, y te decimos el costo exacto antes de que venza. Si ya tienes un dominio, usamos el tuyo.", "What do the short videos look like?": "¿Cómo son los videos cortos?", "Like the animated short above: 20 to 30 seconds, vertical, with voiceover and captions, made to explain one of your services in a way people stop to watch.": "Como el video animado de arriba: de 20 a 30 segundos, en vertical, con voz y subtítulos, hecho para explicar uno de tus servicios de una forma que la gente se detiene a mirar.", "Want to see your website first?": "¿Quieres ver tu página web primero?", "Send us your business name and city. We will build a free sample and send you the link. No payment, no commitment.": "Envíanos el nombre de tu negocio y tu ciudad. Te hacemos una muestra gratis y te mandamos el link. Sin pagar nada y sin compromiso.", "Message us on WhatsApp": "Escríbenos por WhatsApp", "Websites and short videos for local businesses in the US": "Páginas web y videos cortos para negocios locales en EE. UU."};
+const EN = Object.fromEntries(Object.entries(ES).map(([k,v])=>[v,k]));
+const TITLES = {en:'Figueroa Studio · Websites and short videos for local businesses', es:'Figueroa Studio · Páginas web y videos cortos para negocios locales'};
+const WA = {en:"Hi! I'd like a free sample of my website.", es:'¡Hola! Me gustaría una muestra gratis de mi página web.'};
+S[0].es = { eb:['Página web','Clínica estética · muestra'], desc:'Una página web cinematográfica para una clínica estética: cada tratamiento tiene su propia escena y reservar está a un toque.', tags:['Página web'], cta:['Ver la web', AURELIA] };
+S[1].es = { name:'Hipo durante 68 años', eb:['Video animado','25 segundos'], desc:'Un video animado corto con voz y subtítulos. Con este mismo estilo se explica un servicio, un tratamiento o un producto.', tags:['Video corto'], cta:['Ver con sonido','sound'], main:S[1].main.replace('hiccups.mp4','hipo.mp4') };
+S[2].es = { name:'Tu negocio, el siguiente', eb:['Muestra gratis','Lista en 2 a 3 días'], desc:'Dinos el nombre de tu negocio y tu ciudad. Diseñamos una muestra de tu nueva web antes de que pagues nada.', tags:['Página web','Videos'], cta:['Pide tu muestra gratis','#contact'] };
+const CHIPS_ES = {'Book online':'Reserva online','Call now':'Llama ahora','📍 Get directions':'📍 Cómo llegar','Mobile ready':'Listo para celular','68 years':'68 años'};
+function applyLang(){
+  const dict = LANG==='es' ? ES : EN;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p=n.parentElement; if(!p || p.closest('script,style,svg,#stage,#rail,.copy')) return NodeFilter.FILTER_REJECT; return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  let n; while((n=w.nextNode())){ const t=n.nodeValue.trim(); if(dict[t]) n.nodeValue=n.nodeValue.replace(t,dict[t]); }
+  document.title = TITLES[LANG]; document.documentElement.lang = LANG;
+  document.querySelectorAll('a.wa').forEach(a=>{ a.href='https://wa.me/593989460782?text='+encodeURIComponent(WA[LANG]); });
+  $('#langlbl').textContent = LANG==='es' ? 'English' : 'Español';
+  $('#lang').setAttribute('aria-label', LANG==='es' ? 'Switch to English' : 'Cambiar a español');
+  [...rail.children].forEach((b,k)=>{ const s=V(S[k]); b.querySelector('b').textContent=s.name; b.querySelector('small').textContent=s.eb[0]; });
+  const i = Math.max(cur,0); cur=-1; show(i);
+}
+$('#lang').onclick = () => { LANG = LANG==='es' ? 'en' : 'es'; try{ localStorage.setItem('fs-lang', LANG); }catch(e){} applyLang(); };
+
+
+show(0); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+if (LANG==='es') applyLang();
+}
+</script>
+</body>
+</html>
